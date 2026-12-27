@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پایش HTTP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>پایش HTTP</h1>
+    <button id="logout" type="button" hidden>خروج</button>
+  </header>
+  <p id="message" role="status" aria-live="polite" hidden></p>
+
+  <main id="auth" class="grid">
+    <form id="login-form" class="panel">
+      <h2>ورود</h2>
+      <label>نام کاربری <input name="username" dir="ltr" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" autocomplete="username"></label>
+      <label>گذرواژه <input name="password" type="password" dir="ltr" required minlength="8" maxlength="64" autocomplete="current-password"></label>
+      <button>ورود</button>
+    </form>
+    <form id="register-form" class="panel">
+      <h2>ثبت‌نام</h2>
+      <label>نام کاربری (۳ تا ۳۲ حرف انگلیسی، رقم یا _) <input name="username" dir="ltr" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" autocomplete="username"></label>
+      <label>گذرواژه (۸ تا ۶۴ نویسه) <input name="password" type="password" dir="ltr" required minlength="8" maxlength="64" autocomplete="new-password"></label>
+      <button>ساخت حساب</button>
+    </form>
+  </main>
+
+  <main id="dashboard" hidden>
+    <form id="create-form" class="panel row">
+      <label class="wide">آدرس <input name="url" type="url" dir="ltr" required maxlength="2048" pattern="https?://.+" placeholder="https://example.com"></label>
+      <label>بازه (ثانیه) <input name="interval_seconds" type="number" required min="30" max="300" step="1" value="60"></label>
+      <label>آستانهٔ خطا <input name="failure_threshold" type="number" required min="0" max="100" step="1" value="3"></label>
+      <button>ثبت آدرس</button>
+    </form>
+
+    <section>
+      <div class="title"><h2>آدرس‌ها</h2><button id="refresh" type="button">دریافت مجدد</button></div>
+      <p id="list-state"></p>
+      <ul id="urls"></ul>
+    </section>
+
+    <section id="details" class="panel" hidden>
+      <h2>آمار و هشدارها</h2>
+      <p id="selected" dir="ltr"></p>
+      <form id="stats-form" class="row">
+        <label>تاریخ (UTC) <input name="date" type="date" required></label>
+        <button>نمایش آمار</button>
+      </form>
+      <div id="stats"></div>
+      <h3>هشدارها</h3>
+      <div id="alerts"></div>
+    </section>
+  </main>
+
+  <template id="url-item">
+    <li>
+      <div class="title"><a dir="ltr" target="_blank" rel="noopener noreferrer"></a><strong class="badge"></strong></div>
+      <p class="info"></p>
+      <form class="row">
+        <label>بازه (ثانیه) <input name="interval_seconds" type="number" required min="30" max="300" step="1"></label>
+        <label>آستانهٔ خطا <input name="failure_threshold" type="number" required min="0" max="100" step="1"></label>
+        <button>ذخیره</button>
+        <button type="button" class="show">آمار و هشدارها</button>
+      </form>
+    </li>
+  </template>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
